@@ -1,0 +1,39 @@
+/* BANNERWARD page frame: the game itself is one 1280x480 canvas. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(1200px 600px at 50% 30%, #2c3a4a 0%, #14161f 70%);
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f4f1de;
+}
+
+#stage {
+  width: min(1280px, 98vw);
+  padding: 12px 0 20px;
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid rgba(242, 193, 78, 0.65);
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  background: #1c2433;
+  cursor: pointer;
+}
+
+#hint {
+  margin: 10px 4px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #b8b29a;
+  text-align: center;
+}

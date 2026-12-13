@@ -1,0 +1,133 @@
+// BANNERWARD powers: 36 abilities (3 per class), 24 shop items, 36 barracks
+// upgrades. Abilities cost resolve or cooldown turns, so the morale economy
+// gates how often the company can do its best tricks.
+
+export const ABILITIES = [
+  { id: 'plant-banner', name: 'Plant the Banner', cls: 'standard', kind: 'banner', range: 0, cd: 2, resolve: 0, power: 2,
+    desc: 'Ward radius 2: allies +resolve, +accuracy, counterstrike near-misses.' },
+  { id: 'rally-cry', name: 'Rally Cry', cls: 'standard', kind: 'rally', range: 3, cd: 3, resolve: 10, power: 25,
+    desc: 'Allies in range regain 25 resolve; routed allies return.' },
+  { id: 'banner-sweep', name: 'Banner Sweep', cls: 'standard', kind: 'strike', range: 1, cd: 2, resolve: 5, power: 8,
+    desc: 'Sweep the pole: hits every adjacent enemy, pushes them back.' },
+  { id: 'brace', name: 'Brace Spears', cls: 'spear', kind: 'guard', range: 0, cd: 2, resolve: 0, power: 3,
+    desc: 'Until next turn: +3 defence, chargers take spear damage.' },
+  { id: 'spear-thrust', name: 'Spear Thrust', cls: 'spear', kind: 'strike', range: 1, cd: 1, resolve: 0, power: 10,
+    desc: 'A committed thrust that ignores 2 defence.' },
+  { id: 'shieldwall', name: 'Shieldwall', cls: 'spear', kind: 'guard', range: 0, cd: 3, resolve: 8, power: 2,
+    desc: 'Adjacent allies gain +2 defence until your next turn.' },
+  { id: 'riposte', name: 'Riposte', cls: 'blade', kind: 'guard', range: 0, cd: 2, resolve: 5, power: 6,
+    desc: 'The next melee attacker who misses takes 6 back.' },
+  { id: 'flank-step', name: 'Flank Step', cls: 'blade', kind: 'move', range: 3, cd: 2, resolve: 5, power: 3,
+    desc: 'Step up to 3 tiles, ignoring enemies, then strike.' },
+  { id: 'oath-strike', name: 'Oath Strike', cls: 'blade', kind: 'strike', range: 1, cd: 3, resolve: 15, power: 16,
+    desc: 'The oath made steel: huge damage to a marked or broken foe.' },
+  { id: 'volley', name: 'Volley', cls: 'bow', kind: 'area', range: 4, cd: 3, resolve: 8, power: 6,
+    desc: 'Arrows rain on a 2x2 patch; cover counts half.' },
+  { id: 'pinning-shot', name: 'Pinning Shot', cls: 'bow', kind: 'strike', range: 4, cd: 2, resolve: 5, power: 5,
+    desc: 'Pins a boot to the earth: target loses 3 movement.' },
+  { id: 'sky-rain', name: 'Sky Rain', cls: 'bow', kind: 'area', range: 5, cd: 4, resolve: 18, power: 9,
+    desc: 'Every enemy in a wide arc takes arrows and resolve loss.' },
+  { id: 'piercing-bolt', name: 'Piercing Bolt', cls: 'crossbow', kind: 'strike', range: 3, cd: 2, resolve: 5, power: 13,
+    desc: 'Ignores all defence and shieldwall bonuses.' },
+  { id: 'overwatch', name: 'Overwatch', cls: 'crossbow', kind: 'guard', range: 0, cd: 3, resolve: 8, power: 9,
+    desc: 'Shoot the first enemy who moves inside your range.' },
+  { id: 'siege-bolt', name: 'Siege Bolt', cls: 'crossbow', kind: 'area', range: 4, cd: 4, resolve: 15, power: 11,
+    desc: 'A bolt like a fence post: line damage, splinters splash.' },
+  { id: 'charge', name: 'Banner Charge', cls: 'cavalry', kind: 'strike', range: 1, cd: 2, resolve: 5, power: 8,
+    desc: '+2 damage per straight tile ridden this turn.' },
+  { id: 'wheel-about', name: 'Wheel About', cls: 'cavalry', kind: 'move', range: 4, cd: 2, resolve: 0, power: 4,
+    desc: 'After striking, ride up to 4 tiles clear.' },
+  { id: 'trample', name: 'Trample', cls: 'cavalry', kind: 'area', range: 1, cd: 3, resolve: 12, power: 7,
+    desc: 'Ride through: every adjacent enemy is trampled and slowed.' },
+  { id: 'javelin', name: 'Javelin Cast', cls: 'skirmish', kind: 'strike', range: 2, cd: 1, resolve: 0, power: 8,
+    desc: 'A thrown spear from the reeds; then slip away free.' },
+  { id: 'slip-away', name: 'Slip Away', cls: 'skirmish', kind: 'move', range: 3, cd: 1, resolve: 0, power: 3,
+    desc: 'Vanish 3 tiles through terrain that slows others.' },
+  { id: 'reed-ambush', name: 'Reed Ambush', cls: 'skirmish', kind: 'strike', range: 2, cd: 3, resolve: 10, power: 14,
+    desc: 'From cover: double damage and the target is shaken.' },
+  { id: 'field-dressing', name: 'Field Dressing', cls: 'medic', kind: 'heal', range: 2, cd: 1, resolve: 0, power: 10,
+    desc: 'Restore 10 health to an ally in reach.' },
+  { id: 'steady-voice', name: 'Steady Voice', cls: 'medic', kind: 'rally', range: 3, cd: 2, resolve: 5, power: 30,
+    desc: 'Talk an ally back from the edge: +30 resolve.' },
+  { id: 'miracle-suture', name: 'Miracle Suture', cls: 'medic', kind: 'heal', range: 2, cd: 4, resolve: 18, power: 22,
+    desc: 'Full stitch: 22 health and cleanses slow and shake.' },
+  { id: 'caltrops', name: 'Scatter Caltrops', cls: 'engineer', kind: 'terrain', range: 2, cd: 3, resolve: 5, power: 4,
+    desc: 'Turn a tile into a caltrop field cavalry will regret.' },
+  { id: 'powder-keg', name: 'Light the Keg', cls: 'engineer', kind: 'area', range: 3, cd: 3, resolve: 8, power: 12,
+    desc: 'Detonate a powder keg, or place and light your own.' },
+  { id: 'field-repair', name: 'Field Repair', cls: 'engineer', kind: 'heal', range: 1, cd: 2, resolve: 0, power: 8,
+    desc: 'Mend a gate, bridge or ally\'s armour: +8 health/defence.' },
+  { id: 'sun-lance', name: 'Sun Lance', cls: 'warden', kind: 'strike', range: 2, cd: 2, resolve: 8, power: 11,
+    desc: 'A lance of shrine-light; cult resolve burns double.' },
+  { id: 'warding-light', name: 'Warding Light', cls: 'warden', kind: 'guard', range: 0, cd: 3, resolve: 10, power: 2,
+    desc: 'Allies in radius 2 gain +2 defence and steady resolve.' },
+  { id: 'dawn-bell', name: 'Dawn Bell', cls: 'warden', kind: 'rally', range: 4, cd: 4, resolve: 15, power: 20,
+    desc: 'The bell rings: every ally regains resolve, cult shakes.' },
+  { id: 'mark-target', name: 'Mark Target', cls: 'scout', kind: 'mark', range: 4, cd: 1, resolve: 0, power: 3,
+    desc: 'Marked: the company deals +3 damage to this enemy.' },
+  { id: 'smoke-pot', name: 'Smoke Pot', cls: 'scout', kind: 'terrain', range: 3, cd: 3, resolve: 5, power: 2,
+    desc: 'Smoke blocks sight and grants cover for 2 turns.' },
+  { id: 'silent-knife', name: 'Silent Knife', cls: 'scout', kind: 'strike', range: 1, cd: 3, resolve: 12, power: 15,
+    desc: 'From hiding: massive damage, no counterattack.' },
+  { id: 'order-advance', name: 'Order: Advance', cls: 'captain', kind: 'order', range: 4, cd: 2, resolve: 10, power: 3,
+    desc: 'An ally immediately moves up to 3 tiles.' },
+  { id: 'inspiring-presence', name: 'Inspiring Presence', cls: 'captain', kind: 'rally', range: 2, cd: 3, resolve: 0, power: 15,
+    desc: 'Allies beside the captain regain 15 resolve.' },
+  { id: 'final-order', name: 'Final Order', cls: 'captain', kind: 'order', range: 5, cd: 5, resolve: 25, power: 1,
+    desc: 'Every ally who has acted may act once more.' },
+];
+
+export const ITEMS = [
+  { id: 'iron-rations', name: 'Iron Rations', price: 12, slot: 'consumable', desc: 'Heal 8 in battle, once.' },
+  { id: 'banner-silk', name: 'Banner Silk', price: 40, slot: 'banner', desc: 'Ward radius +1 for the standard.' },
+  { id: 'ashwood-spear', name: 'Ashwood Spear', price: 35, slot: 'weapon', desc: 'Spearward +2 attack.' },
+  { id: 'oath-steel', name: 'Oath Steel', price: 45, slot: 'weapon', desc: 'Oathblade crit +15%.' },
+  { id: 'yew-longbow', name: 'Yew Longbow', price: 42, slot: 'weapon', desc: 'Longbow +1 range on high ground.' },
+  { id: 'guild-crank', name: 'Guild Crank', price: 38, slot: 'weapon', desc: 'Crossbow cooldowns -1.' },
+  { id: 'river-horse', name: 'River Horse', price: 50, slot: 'mount', desc: 'Cavalry ignores ford slow.' },
+  { id: 'reed-cloak', name: 'Reed Cloak', price: 30, slot: 'armour', desc: 'Skirmisher +2 defence in reeds.' },
+  { id: 'suture-kit', name: 'Suture Kit', price: 34, slot: 'tool', desc: 'Chirurgeon heals +4.' },
+  { id: 'powder-horn', name: 'Powder Horn', price: 36, slot: 'tool', desc: 'Engineer kegs +4 damage.' },
+  { id: 'sun-mirror', name: 'Sun Mirror', price: 44, slot: 'relic', desc: 'Warden light radius +1.' },
+  { id: 'marsh-boots', name: 'Marsh Boots', price: 28, slot: 'armour', desc: 'Scout ignores mud slow.' },
+  { id: 'captain-seal', name: 'Captain\'s Seal', price: 48, slot: 'relic', desc: 'Orders cost 5 less resolve.' },
+  { id: 'tower-shield', name: 'Tower Shield', price: 39, slot: 'armour', desc: 'Shieldwall +1 defence.' },
+  { id: 'war-horn', name: 'War Horn', price: 33, slot: 'relic', desc: 'Rally Cry +10 resolve.' },
+  { id: 'caltrop-bag', name: 'Caltrop Bag', price: 22, slot: 'consumable', desc: 'One free caltrop field.' },
+  { id: 'smoke-pots', name: 'Smoke Pots x3', price: 24, slot: 'consumable', desc: 'Three smoke pots for the scout.' },
+  { id: 'supply-cart', name: 'Supply Cart', price: 55, slot: 'camp', desc: 'Routed foes drop +2 supply.' },
+  { id: 'field-tent', name: 'Field Tent', price: 46, slot: 'camp', desc: 'Wounds heal 6 between chapters.' },
+  { id: 'banner-oil', name: 'Banner Oil', price: 26, slot: 'banner', desc: 'Ward also grants +1 attack.' },
+  { id: 'iron-shoes', name: 'Iron Horseshoes', price: 31, slot: 'mount', desc: 'Cavalry +1 movement.' },
+  { id: 'guild-scope', name: 'Guild Scope', price: 41, slot: 'tool', desc: 'Mark Target range +2.' },
+  { id: 'dawn-candle', name: 'Dawn Candle', price: 29, slot: 'relic', desc: 'Shrine healing +3.' },
+  { id: 'mercenary-bond', name: 'Mercenary Bond', price: 60, slot: 'camp', desc: 'One Coinsworn joins for a chapter.' },
+];
+
+const UPGRADE_LANES = [
+  ['Banner', ['Stouter Pole', 'Wider Ward', 'Gilded Finial', 'Unfalling Cloth', 'Ward of Dawn', 'The First Banner']],
+  ['Resolve', ['Drilled Ranks', 'Camp Songs', 'Shared Rations', 'Oath Renewed', 'No Step Back', 'Hearts of Oak']],
+  ['Steel', ['Sharpened Edge', 'Balanced Haft', 'Guild Proofing', 'River Steel', 'Oath Temper', 'Kingsbane Finish']],
+  ['March', ['Road Drill', 'Ford Guides', 'Night March', 'Supply Lines', 'Forced Pace', 'Wings of the River']],
+  ['Craft', ['Field Forge', 'Powder Discipline', 'Suture School', 'Siege School', 'Shrine Craft', 'Master Guild']],
+  ['Command', ['Clear Orders', 'Signal Flags', 'Drum Codes', 'Council of Heroes', 'Marshal\'s Eye', 'The Final Order']],
+];
+
+export const UPGRADES = [];
+for (let lane = 0; lane < UPGRADE_LANES.length; lane++) {
+  const [laneName, names] = UPGRADE_LANES[lane];
+  for (let tier = 0; tier < names.length; tier++) {
+    UPGRADES.push({
+      id: `up-${lane}-${tier}`,
+      lane: laneName,
+      tier: tier + 1,
+      name: names[tier],
+      price: 20 + tier * 18 + lane * 3,
+      desc: `${laneName} tier ${tier + 1}: permanent company bonus.`,
+    });
+  }
+}
+
+export function abilityById(id) {
+  return ABILITIES.find((a) => a.id === id) || ABILITIES[0];
+}
